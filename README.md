@@ -30,11 +30,11 @@ It presents:
 
 ```text
 .
-├── index.html
-├── styles.css
-├── script.js
-├── netlify.toml
-└── media/
+|-- index.html
+|-- styles.css
+|-- script.js
+|-- netlify.toml
+`-- media/
 ```
 
 ## Local Preview
