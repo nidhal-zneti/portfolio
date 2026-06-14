@@ -1,0 +1,317 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Personal portfolio website." />
+  <title>Nidhal Zneti</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/jpeg" href="media/nz-logo.jpg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-loader" id="page-loader" aria-hidden="true">
+    <div class="loader-panel">
+      <div class="loader-mark">NZ</div>
+      <p class="loader-title">Initializing portfolio</p>
+      <div class="loader-bar">
+        <span class="loader-bar-fill"></span>
+      </div>
+      <div class="loader-lines">
+        <span>booting engineering profile...</span>
+        <span>loading projects and collaborations...</span>
+        <span>ready to enter</span>
+      </div>
+    </div>
+  </div>
+  <div class="cursor-ring" id="cursor-ring"></div>
+  <div class="cursor-core" id="cursor-core"></div>
+  <div class="sky-scape" aria-hidden="true">
+    <div class="sky-gradient"></div>
+    <div class="sky-grid"></div>
+    <div class="constellation constellation-one"></div>
+    <div class="constellation constellation-two"></div>
+    <div class="aurora aurora-one"></div>
+    <div class="aurora aurora-two"></div>
+    <div class="planet planet-one"></div>
+    <div class="planet planet-two"></div>
+    <div class="planet-ring"></div>
+    <div class="sky-orb sun-orb"></div>
+    <div class="sky-orb moon-orb"></div>
+    <div class="shooting-star shooting-star-one"></div>
+    <div class="shooting-star shooting-star-two"></div>
+    <div class="cloud cloud-one"></div>
+    <div class="cloud cloud-two"></div>
+    <div class="star-field"></div>
+  </div>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Nidhal Zneti home">
+        <img src="media/nz-logo.jpg" alt="Nidhal Zneti logo" />
+      </a>
+      <div class="nav-status">
+        <span class="status-dot"></span>
+        <span id="availability-label">Available for select projects</span>
+      </div>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#about">About</a>
+        <a href="#work">Work</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" data-scene="launch">
+        <div class="hero-copy">
+          <div class="hero-brand-banner">
+            <img src="media/nz-banner.jpg" alt="Nidhal Zneti engineering banner" />
+          </div>
+          <div class="hero-launch-strip">
+            <span class="launch-pill">Engineer Portfolio</span>
+            <span class="launch-text" id="opening-banner"></span>
+          </div>
+          <p class="eyebrow" id="hero-location"></p>
+          <p class="hero-intro">Portfolio / Selected work / Digital craft</p>
+          <h1 id="hero-name"></h1>
+          <div class="opening-accent">
+            <span class="accent-label">Building</span>
+            <strong id="opening-focus"></strong>
+          </div>
+          <p class="hero-role" id="hero-role"></p>
+          <p class="hero-summary" id="hero-summary"></p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#work">See My Work</a>
+            <a class="button button-secondary" id="hero-resume" href="#" target="_blank" rel="noreferrer">Resume</a>
+          </div>
+          <div class="hero-metrics" id="hero-metrics"></div>
+          <div class="hero-terminal">
+            <div class="terminal-top">
+              <span class="terminal-dot"></span>
+              <span class="terminal-dot"></span>
+              <span class="terminal-dot"></span>
+              <span class="terminal-title">launch_sequence</span>
+            </div>
+            <div class="terminal-lines" id="opening-lines"></div>
+          </div>
+        </div>
+        <aside class="hero-visual">
+          <div class="hero-orbit">
+            <div class="orbit-ring orbit-ring-one"></div>
+            <div class="orbit-ring orbit-ring-two"></div>
+            <div class="orbit-core">
+              <span class="orbit-core-label">System State</span>
+              <strong id="hero-core-value"></strong>
+            </div>
+            <div class="orbit-node orbit-node-one">
+              <span class="orbit-node-label">Focus</span>
+              <strong id="hero-node-focus"></strong>
+            </div>
+            <div class="orbit-node orbit-node-two">
+              <span class="orbit-node-label">Stack</span>
+              <strong id="hero-node-stack"></strong>
+            </div>
+            <div class="orbit-node orbit-node-three">
+              <span class="orbit-node-label">Mode</span>
+              <strong id="hero-node-mode"></strong>
+            </div>
+          </div>
+          <div class="hero-panel">
+            <div class="hero-panel-top">
+              <p class="panel-label">Currently focused on</p>
+              <span class="panel-chip">Live profile</span>
+            </div>
+            <ul class="focus-list" id="focus-list"></ul>
+            <div class="signal-card">
+              <p class="signal-label">Current signal</p>
+              <p class="signal-value" id="signal-title"></p>
+              <p class="signal-copy" id="signal-copy"></p>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="systems-lab section" id="systems" data-scene="systems">
+        <div class="section-heading">
+          <p class="section-kicker">Engineer Mode</p>
+          <h2>Interfaces with motion, systems thinking, and technical personality.</h2>
+        </div>
+        <div class="systems-layout">
+          <article class="systems-console">
+            <div class="console-header">
+              <p class="panel-label">Transformation icons</p>
+              <span class="panel-chip">Hover reactive</span>
+            </div>
+            <div class="icon-grid" id="icon-grid"></div>
+          </article>
+          <article class="systems-panel">
+            <p class="panel-label">Motion protocol</p>
+            <h3 id="motion-title"></h3>
+            <p id="motion-copy"></p>
+            <div class="motion-tags" id="motion-tags"></div>
+            <div class="hardware-strip" id="hardware-strip"></div>
+            <div class="sky-status">
+              <span class="sky-status-label">Sky state</span>
+              <strong id="sky-status-text">Day Shift</strong>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="marquee-band" aria-label="Highlights">
+        <div class="marquee-track" id="marquee-track"></div>
+      </section>
+
+      <section class="section" id="about" data-scene="about">
+        <div class="section-heading">
+          <p class="section-kicker">About</p>
+          <h2>Built to tell your story clearly.</h2>
+        </div>
+        <div class="about-grid">
+          <article class="about-card">
+            <p id="about-text"></p>
+          </article>
+          <article class="about-card stats-card">
+            <div id="stats-grid" class="stats-grid"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="gallery" data-scene="about">
+        <div class="section-heading">
+          <p class="section-kicker">Gallery</p>
+          <h2>The people, teams, and moments behind the work.</h2>
+        </div>
+        <article class="gallery-intro-card">
+          <p id="gallery-intro"></p>
+        </article>
+        <div class="gallery-layout">
+          <article class="portrait-card" id="portrait-card"></article>
+          <div class="team-gallery-shell">
+            <div class="team-gallery-head">
+              <p class="panel-label">Collaboration Memories</p>
+              <div class="team-gallery-controls">
+                <span class="gallery-counter" id="gallery-counter"></span>
+                <button class="gallery-next" id="gallery-next" type="button">Next Photo</button>
+              </div>
+            </div>
+            <div class="team-gallery" id="team-gallery"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="proof" data-scene="work">
+        <div class="section-heading">
+          <p class="section-kicker">Proof</p>
+          <h2>Signals that show real engineering momentum.</h2>
+        </div>
+        <div class="proof-grid" id="proof-grid"></div>
+      </section>
+
+      <section class="section" id="work" data-scene="work">
+        <div class="section-heading">
+          <p class="section-kicker">Projects</p>
+          <h2>Selected work and experiments.</h2>
+        </div>
+        <article class="feature-project">
+          <div class="feature-copy">
+            <p class="panel-label">Featured project</p>
+            <h3 id="featured-title"></h3>
+            <p id="featured-description"></p>
+            <div class="feature-tags" id="featured-tags"></div>
+          </div>
+          <div class="feature-side">
+            <div class="feature-stat">
+              <span class="feature-stat-label">Role</span>
+              <strong id="featured-role"></strong>
+            </div>
+            <div class="feature-stat">
+              <span class="feature-stat-label">Impact</span>
+              <strong id="featured-impact"></strong>
+            </div>
+          </div>
+        </article>
+        <div class="project-grid" id="project-grid"></div>
+      </section>
+
+      <section class="section" id="skills" data-scene="skills">
+        <div class="section-heading">
+          <p class="section-kicker">Capabilities</p>
+          <h2>Tools and strengths you can swap easily.</h2>
+        </div>
+        <div class="capability-ribbon" id="capability-ribbon"></div>
+        <article class="skill-stack-card">
+          <div class="skill-stack-copy">
+            <p class="panel-label">Core Stack</p>
+            <h3 id="skill-stack-title"></h3>
+            <p id="skill-stack-copy"></p>
+          </div>
+          <div class="featured-skills" id="featured-skills"></div>
+        </article>
+        <div class="skill-layout">
+          <div class="skill-groups" id="skill-groups"></div>
+          <div class="timeline-card">
+            <p class="panel-label">Highlights</p>
+            <ul class="timeline-list" id="timeline-list"></ul>
+            <div class="profile-groups" id="profile-groups"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-accent" id="contact" data-scene="contact">
+        <div class="section-heading">
+          <p class="section-kicker">Contact</p>
+          <h2>Let people know how to reach you.</h2>
+        </div>
+        <div class="contact-layout">
+          <div class="contact-card">
+            <p id="contact-message"></p>
+            <div class="contact-actions" id="contact-actions"></div>
+          </div>
+          <div class="contact-card">
+            <p class="panel-label">On the web</p>
+            <div class="social-links" id="social-links"></div>
+          </div>
+        </div>
+        <div class="map-card">
+          <div class="map-card-copy">
+            <p class="panel-label">Location Map</p>
+            <h3 id="map-title"></h3>
+            <p id="map-copy"></p>
+            <div class="map-meta" id="map-meta"></div>
+            <a class="map-link" id="map-link" href="#" target="_blank" rel="noreferrer">Open Full Map</a>
+          </div>
+          <div class="map-frame-wrap">
+            <iframe
+              id="tunisia-map"
+              class="map-frame"
+              title="Tunisia map"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-copy">
+        <p class="panel-label">Quick Contact</p>
+        <p class="footer-title"><span id="footer-name"></span></p>
+        <p class="footer-subtitle" id="footer-role"></p>
+      </div>
+      <div class="footer-contact" id="footer-contact"></div>
+      <div class="footer-meta">
+        <p><span id="footer-location"></span></p>
+        <p><span id="footer-year"></span></p>
+      </div>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
