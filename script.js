@@ -1,4 +1,36 @@
+const documentationUrl = "Documentation_Technique_Exhaustive_SOC_SIEM_SIRM_SOAR_VOC_Nidhal_Zneti.pdf";
+
+const experiences = [
+  {
+    role: "Cloud & Cybersecurity Intern",
+    company: "STB Bank - Societe Tunisienne de Banque",
+    department: "Cybersecurity Department",
+    period: "June 2026 - July 2026",
+    location: "Tunis, Tunisia",
+    summary: "Progressive setup of a SOC/SIEM environment with Wazuh, incident detection, and development of an automation engine for vulnerability management and prioritization.",
+    highlights: [
+      "Deployed a segmented SOC lab with pfSense, Wazuh, Suricata, Ubuntu/DVWA, and Kali Linux.",
+      "Developed a Python/SQLite VOC engine to prioritize vulnerabilities and calculate SLA targets.",
+      "Automated follow-up with Jira, Telegram, n8n, and Grafana."
+    ]
+  }
+];
+
 const projects = [
+  {
+    title: "SOC / SIEM & Vulnerability Orchestration Platform",
+    type: "Internship Project - Cloud & Cybersecurity",
+    year: "2026",
+    description: "Deployed a SOC with Wazuh and automated vulnerability management with Python, Jira, Telegram, n8n, and Grafana.",
+    results: [
+      "1,798 vulnerabilities collected",
+      "Automatic P1-P4 prioritization",
+      "Pipeline optimized from ~1h23 to ~4.9s"
+    ],
+    skills: ["Wazuh", "Python", "SQLite", "Jira", "n8n", "Grafana"],
+    link: documentationUrl,
+    linkLabel: "View technical documentation"
+  },
   {
     title: "SmartVax",
     type: "Desktop + Embedded",
@@ -12,7 +44,8 @@ const projects = [
     year: "2026",
     description: "Consulting platform combining web integration, a JavaFX desktop application, and AI-assisted functionality.",
     skills: ["Symfony", "Java", "JavaFX", "AI"],
-    link: "https://github.com/lyynda1/ConsultingCenter"
+    link: "https://github.com/lyynda1/ConsultingCenter",
+    linkLabel: "View Advisora on GitHub"
   },
   {
     title: "Universelle Ariana",
@@ -20,7 +53,8 @@ const projects = [
     year: "2025",
     description: "An accessibility-focused website designed and delivered with a team during a 47-hour hackathon.",
     skills: ["Web", "Accessibility", "Teamwork"],
-    link: "https://github.com/scrup/EspritMaratech2026-miaza"
+    link: "https://github.com/scrup/EspritMaratech2026-miaza",
+    linkLabel: "View Universelle Ariana on GitHub"
   },
   {
     title: "Piece of Peace",
@@ -28,7 +62,8 @@ const projects = [
     year: "2024",
     description: "A complete 2D game built in C with SDL, including gameplay systems, user stories, and a full playable experience.",
     skills: ["C", "SDL", "Game Logic"],
-    link: "https://github.com/nidhal-zneti/piece-of-peace"
+    link: "https://github.com/nidhal-zneti/piece-of-peace",
+    linkLabel: "View Piece of Peace on GitHub"
   },
   {
     title: "TechnoSarl",
@@ -47,29 +82,91 @@ const projects = [
 ];
 
 const skillGroups = [
-  { title: "Web development", items: ["HTML", "CSS", "JavaScript", "PHP", "Symfony", "MySQL"] },
-  { title: "Software & embedded", items: ["Java", "JavaFX", "C++", "C", "Qt", "Arduino", "SDL"] },
-  { title: "Infrastructure & tools", items: ["Linux", "GNS3", "Cisco Packet Tracer", "Prometheus", "Git", "Python"] }
+  {
+    title: "Cybersecurity / SOC",
+    items: [
+      "SOC / SIEM",
+      "Wazuh SIEM/XDR",
+      "Suricata IDS",
+      "pfSense",
+      "Vulnerability Management",
+      "Network Security",
+      "Incident Detection",
+      "Security Monitoring",
+      "File Integrity Monitoring",
+      "Active Response"
+    ]
+  },
+  {
+    title: "Cloud / Infrastructure",
+    items: ["Linux", "VMware", "Docker", "Network Segmentation", "SSH", "Bash", "GNS3", "Cisco Packet Tracer"]
+  },
+  {
+    title: "Automation / DevSecOps",
+    items: ["Python", "n8n", "REST APIs", "Workflow Automation", "Git"]
+  },
+  {
+    title: "Monitoring / Data",
+    items: ["Grafana", "SQLite", "MySQL", "Prometheus"]
+  },
+  {
+    title: "Security Operations Integrations",
+    items: ["Jira", "Telegram", "TheHive", "Cortex"]
+  },
+  {
+    title: "Development",
+    items: ["HTML", "CSS", "JavaScript", "PHP", "Symfony", "Java", "JavaFX", "C++", "C", "Qt", "Arduino", "SDL", "FlutterFlow"]
+  }
 ];
 
+const experienceList = document.querySelector("#experience-list");
+experienceList.innerHTML = experiences.map(experience => `
+  <article class="experience-card">
+    <div class="experience-meta">
+      <span>${experience.period}</span>
+      <span>${experience.location}</span>
+    </div>
+    <div class="experience-main">
+      <p class="experience-kicker">${experience.department}</p>
+      <h3>${experience.role}</h3>
+      <p class="experience-company">${experience.company}</p>
+      <p class="experience-summary">${experience.summary}</p>
+      <ul class="experience-highlights">
+        ${experience.highlights.map(highlight => `<li>${highlight}</li>`).join("")}
+      </ul>
+    </div>
+  </article>
+`).join("");
+
 const projectList = document.querySelector("#project-list");
-projectList.innerHTML = projects.map((project, index) => `
-  <article class="project-card">
+projectList.innerHTML = projects.map((project, index) => {
+  const projectContent = `
     <div class="project-number">${String(index + 1).padStart(2, "0")}</div>
     <div class="project-main">
       <div class="project-meta"><span>${project.type}</span><span>${project.year}</span></div>
       <h3>${project.title}</h3>
       <p>${project.description}</p>
+      ${project.results ? `<div class="project-results">${project.results.map(result => `<span>${result}</span>`).join("")}</div>` : ""}
       <div class="tags">${project.skills.map(skill => `<span>${skill}</span>`).join("")}</div>
     </div>
-    ${project.link ? `<a class="project-link" href="${project.link}" target="_blank" rel="noreferrer" aria-label="View ${project.title} on GitHub">↗</a>` : ""}
-  </article>
-`).join("");
+    ${project.link ? `<span class="project-link" aria-hidden="true">&#8599;</span>` : ""}
+  `;
+
+  if (!project.link) {
+    return `<article class="project-card">${projectContent}</article>`;
+  }
+
+  return `
+    <a class="project-card" href="${project.link}" target="_blank" rel="noreferrer" aria-label="${project.linkLabel || `View ${project.title}`}">
+      ${projectContent}
+    </a>
+  `;
+}).join("");
 
 document.querySelector("#skill-groups").innerHTML = skillGroups.map(group => `
   <article class="skill-group">
     <h3>${group.title}</h3>
-    <p>${group.items.join(" · ")}</p>
+    <p>${group.items.join(" &middot; ")}</p>
   </article>
 `).join("");
 
@@ -87,7 +184,7 @@ const observer = new IntersectionObserver(entries => {
 
 sections.forEach(section => observer.observe(section));
 
-const revealItems = document.querySelectorAll(".section-heading, .about-content, .project-card, .skill-group, .contact-content");
+const revealItems = document.querySelectorAll(".section-heading, .about-content, .experience-card, .project-card, .skill-group, .contact-content");
 revealItems.forEach(item => item.classList.add("reveal"));
 
 const revealObserver = new IntersectionObserver(entries => {
